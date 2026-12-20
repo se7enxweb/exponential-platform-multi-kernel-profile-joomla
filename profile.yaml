@@ -1,0 +1,37 @@
+# Exponential Platform Multi-Kernel Bridge profile: Joomla 5 and 6 (proxy only). Schema: profile.schema.json (schema 1).
+schema: 1
+name: joomla
+kernel: joomla
+description: Joomla 5 and 6 (proxy only)
+upstream:
+  package: joomla/joomla-cms
+  releases: https://api.github.com/repos/joomla/joomla-cms/releases
+versions:
+  '6': supported
+  '5': supported
+  '4': removed
+transport:
+  type: fastcgi
+  script: index.php
+  scripts:
+    /administrator: administrator/index.php
+    /api: api/index.php
+  php: '8.3'
+identity: assertion
+companion: plugins/system/expmkb (in the Joomla bridge)
+cookies: path
+cache_tag_header: auto
+conformance:
+  probes:
+  - name: front page
+    path: /
+    expect:
+      status:
+      - 200
+  - name: administrator login
+    path: /administrator/
+    expect:
+      status:
+      - 200
+      body_contains: name="username"
+  p95_ms: 800
