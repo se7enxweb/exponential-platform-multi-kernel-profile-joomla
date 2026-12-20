@@ -35,3 +35,7 @@ conformance:
       - 200
       body_contains: name="username"
   p95_ms: 800
+last_conformance:
+  date: '2026-12-20'
+  upstream_version: '6.2.2'
+  result: pass
