@@ -34,6 +34,25 @@ conformance:
       status:
       - 200
       body_contains: name="username"
+  csrf:
+    form: /index.php/component/users/login
+    action: /index.php/component/users/login?task=user.login
+    token: <input type="hidden" name="([a-f0-9]{32})" value="1"
+    fields:
+      username: mkb-conformance
+      password: not-the-password
+      option: com_users
+      task: user.login
+    follow: true
+    with_token:
+      status:
+      - 200
+      body_contains: do not match
+      body_lacks: security token
+    without_token:
+      status:
+      - 200
+      body_contains: security token
   p95_ms: 800
 last_conformance:
   date: '2026-12-20'
